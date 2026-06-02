@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 const IMG = {
   hero: "https://huntsvillearchamber.org/wp-content/uploads/2024/11/dsc_9578.jpg",
@@ -28,7 +29,7 @@ export default function About() {
   return (
     <>
       <section className="relative flex min-h-[60vh] items-end overflow-hidden">
-        <img src={IMG.hero} alt="Huntsville, Arkansas" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover" />
+        <Image src={IMG.hero} alt="Huntsville, Arkansas" fill priority sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-950/50 to-forest-950/40" />
         <div className="relative mx-auto w-full max-w-site px-5 pb-16 pt-32 lg:px-8">
           <p className="eyebrow text-amber-400"><span className="h-px w-8 bg-amber-400" /> About the Chamber</p>
@@ -58,7 +59,7 @@ export default function About() {
           </div>
           <div className="reveal">
             <div className="overflow-hidden rounded-[2rem] shadow-xl">
-              <img src={IMG.side} alt="Huntsville community life" referrerPolicy="no-referrer" className="aspect-[4/5] w-full object-cover" />
+              <Image src={IMG.side} alt="Huntsville community life" width={600} height={750} className="aspect-[4/5] w-full object-cover" />
             </div>
           </div>
         </div>

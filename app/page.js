@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { members } from "@/data/members";
 
 const IMG = {
@@ -25,11 +26,13 @@ export default function Home() {
       {/* HERO */}
       <section className="relative flex min-h-[100svh] items-center overflow-hidden">
         <div className="absolute inset-0">
-          <img
+          <Image
             src={IMG.hero}
             alt="The Ozark hills around Huntsville, Arkansas"
-            referrerPolicy="no-referrer"
-            className="h-full w-full animate-slow-zoom object-cover"
+            fill
+            priority
+            sizes="100vw"
+            className="animate-slow-zoom object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-forest-950/70 via-forest-950/45 to-forest-950/90" />
           <div className="absolute inset-0 bg-gradient-to-r from-forest-950/70 to-transparent" />
@@ -109,7 +112,7 @@ export default function Home() {
 
           <div className="reveal relative">
             <div className="overflow-hidden rounded-[2rem] shadow-2xl">
-              <img src={IMG.mission} alt="Downtown Huntsville community" referrerPolicy="no-referrer" className="aspect-[4/5] w-full object-cover" />
+              <Image src={IMG.mission} alt="Downtown Huntsville community" width={600} height={750} className="aspect-[4/5] w-full object-cover" />
             </div>
             <div className="absolute -bottom-6 -left-6 hidden w-52 rounded-2xl bg-clay-500 p-6 text-cream-100 shadow-xl sm:block">
               <div className="font-display text-3xl font-700">Est. 1893</div>
@@ -140,8 +143,8 @@ export default function Home() {
               { img: IMG.community, t: "Local Culture", d: "Festivals, the Madison County Fair, and a thriving Main Street." },
             ].map((c) => (
               <article key={c.t} className="group overflow-hidden rounded-2xl bg-forest-900/60 ring-1 ring-cream-100/10">
-                <div className="aspect-[4/3] overflow-hidden">
-                  <img src={c.img} alt={c.t} referrerPolicy="no-referrer" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <Image src={c.img} alt={c.t} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover transition duration-700 group-hover:scale-105" />
                 </div>
                 <div className="p-6">
                   <h3 className="font-display text-xl font-700 text-cream-100">{c.t}</h3>
@@ -188,7 +191,7 @@ export default function Home() {
 
       {/* CTA */}
       <section className="relative overflow-hidden">
-        <img src={IMG.town} alt="Huntsville, Arkansas" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover" />
+        <Image src={IMG.town} alt="Huntsville, Arkansas" fill sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-forest-950/85" />
         <div className="relative mx-auto max-w-site px-5 py-24 text-center lg:px-8 lg:py-32">
           <div className="reveal mx-auto max-w-2xl">

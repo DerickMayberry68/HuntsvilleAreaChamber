@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
+import Image from "next/image";
 
 const IMG = {
   hero: "https://huntsvillearchamber.org/wp-content/uploads/2024/11/dsc_9468-enhanced-nr.jpg",
@@ -66,7 +67,7 @@ export default function Membership() {
     <>
       {/* HERO */}
       <section className="relative flex min-h-[60vh] items-end overflow-hidden">
-        <img src={IMG.hero} alt="Huntsville business community" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover" />
+        <Image src={IMG.hero} alt="Huntsville business community" fill priority sizes="100vw" className="object-cover" />
         {/* layered scrim for legibility */}
         <div className="absolute inset-0 bg-gradient-to-t from-forest-950 via-forest-950/70 to-forest-950/25" />
         <div className="absolute inset-0 bg-gradient-to-r from-forest-950/80 via-forest-950/30 to-transparent" />

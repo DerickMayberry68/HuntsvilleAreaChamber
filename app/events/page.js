@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 const IMG = {
   hero: "https://huntsvillearchamber.org/wp-content/uploads/2023/09/367708122_617437257178232_8162732058875370739_n.jpg",
@@ -30,7 +31,7 @@ export default function Events() {
   return (
     <>
       <section className="relative flex min-h-[55vh] items-end overflow-hidden">
-        <img src={IMG.hero} alt="Community gathering in Huntsville" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover" />
+        <Image src={IMG.hero} alt="Community gathering in Huntsville" fill priority sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-950/50 to-forest-950/40" />
         <div className="relative mx-auto w-full max-w-site px-5 pb-16 pt-32 lg:px-8">
           <p className="eyebrow text-amber-400"><span className="h-px w-8 bg-amber-400" /> Community events</p>

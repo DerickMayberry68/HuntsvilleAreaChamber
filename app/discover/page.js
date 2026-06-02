@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 
 const IMG = {
   hero: "https://huntsvillearchamber.org/wp-content/uploads/2024/11/dsc_9459.jpg",
@@ -31,7 +32,7 @@ export default function Discover() {
   return (
     <>
       <section className="relative flex min-h-[70vh] items-end overflow-hidden">
-        <img src={IMG.hero} alt="The Ozarks around Huntsville" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full animate-slow-zoom object-cover" />
+        <Image src={IMG.hero} alt="The Ozarks around Huntsville" fill priority sizes="100vw" className="animate-slow-zoom object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-forest-950/40 to-forest-950/30" />
         <div className="relative mx-auto w-full max-w-site px-5 pb-16 pt-32 lg:px-8">
           <p className="eyebrow text-amber-400"><span className="h-px w-8 bg-amber-400" /> Discover Huntsville</p>
@@ -69,8 +70,8 @@ export default function Discover() {
           <div className="reveal mt-14 space-y-16">
             {highlights.map((h, i) => (
               <div key={h.t} className={`grid items-center gap-10 lg:grid-cols-2 ${i % 2 ? "lg:[&>div:first-child]:order-2" : ""}`}>
-                <div className="overflow-hidden rounded-[2rem] shadow-xl">
-                  <img src={IMG[h.img]} alt={h.t} referrerPolicy="no-referrer" className="aspect-[16/11] w-full object-cover transition duration-700 hover:scale-105" />
+                <div className="relative aspect-[16/11] overflow-hidden rounded-[2rem] shadow-xl">
+                  <Image src={IMG[h.img]} alt={h.t} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover transition duration-700 hover:scale-105" />
                 </div>
                 <div>
                   <span className="eyebrow text-clay-600">{h.tag}</span>
@@ -84,7 +85,7 @@ export default function Discover() {
       </section>
 
       <section className="relative overflow-hidden">
-        <img src={IMG.square} alt="Downtown Huntsville" referrerPolicy="no-referrer" className="absolute inset-0 h-full w-full object-cover" />
+        <Image src={IMG.square} alt="Downtown Huntsville" fill sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-forest-950/85" />
         <div className="relative mx-auto max-w-3xl px-5 py-24 text-center lg:px-8 lg:py-28">
           <div className="reveal">
